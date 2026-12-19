@@ -29,7 +29,7 @@ module "frontend" {
     editorialApiUrl = "https://${local.api_hostname}"
     auth = {
       domain   = module.ctx.cognito.domain
-      clientId = module.cognito_app.client_id
+      clientId = local.web_client_id
     }
   }
 }

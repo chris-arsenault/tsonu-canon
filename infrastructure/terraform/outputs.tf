@@ -11,5 +11,5 @@ output "editorial_bucket" {
 }
 
 output "cognito_client_id" {
-  value = module.cognito_app.client_id
+  value = local.web_client_id
 }

@@ -1,4 +1,4 @@
-import { requireIdToken } from "../auth/auth";
+import { requireAccessToken } from "../auth/auth";
 
 export class ApiError extends Error {
   readonly status: number;
@@ -26,6 +26,6 @@ export function apiGet<T>(path: string): Promise<T> {
 }
 
 export async function authenticatedApiGet<T>(url: string): Promise<T> {
-  const token = await requireIdToken();
+  const token = await requireAccessToken();
   return request<T>(url, { Authorization: `Bearer ${token}` }, "omit");
 }

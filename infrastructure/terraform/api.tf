@@ -27,6 +27,11 @@ module "api" {
           paths         = ["/editorial/*"]
           methods       = ["GET"]
           authenticated = true
+          jwt_claims = [
+            { name = "client_id", values = [local.web_client_id] },
+            { name = "ahara_apps", format = "string-array", values = ["tsonu-canon"] },
+            { name = "token_use", values = ["access"] },
+          ]
         }
       ]
       environment = {

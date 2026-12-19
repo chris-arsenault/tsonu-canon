@@ -87,10 +87,10 @@ async function refresh(refreshToken: string): Promise<void> {
   storeTokens(tokens, refreshToken);
 }
 
-export async function requireIdToken(): Promise<string> {
+export async function requireAccessToken(): Promise<string> {
   let session = readSession();
   if (!session) throw new AuthRequiredError();
-  if (Date.now() + 60_000 < session.expiresAt) return session.idToken;
+  if (Date.now() + 60_000 < session.expiresAt) return session.accessToken;
   if (!session.refreshToken) {
     clearSession();
     throw new AuthRequiredError();
@@ -103,5 +103,5 @@ export async function requireIdToken(): Promise<string> {
   }
   session = readSession();
   if (!session) throw new AuthRequiredError();
-  return session.idToken;
+  return session.accessToken;
 }
